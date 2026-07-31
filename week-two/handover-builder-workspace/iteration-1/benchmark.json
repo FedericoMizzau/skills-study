@@ -1,0 +1,343 @@
+{
+  "metadata": {
+    "skill_name": "handover-builder",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-07-31T20:54:46Z",
+    "evals_run": [
+      0,
+      1,
+      2
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 630.22,
+        "tokens": 34691,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Produces a file named HND-DEMO-001.handover.json (the requested name)",
+          "passed": true,
+          "evidence": "HND-DEMO-001.handover.json written."
+        },
+        {
+          "text": "world is 'geb' and company_id is 'geb' (from the prompt)",
+          "passed": true,
+          "evidence": "world=geb, company_id=geb."
+        },
+        {
+          "text": "receiver is Toya (from the prompt)",
+          "passed": true,
+          "evidence": "receiver=Toya."
+        },
+        {
+          "text": "delta reflects the actual staged files (README.md and src/parser.py), not invented content",
+          "passed": true,
+          "evidence": "delta describes parser.py parse(x) and README.md title/desc from the staged diff."
+        },
+        {
+          "text": "content_hash is a 64-char hex sha256 (or explicitly null with a note)",
+          "passed": true,
+          "evidence": "Bare 64-hex sha256 (54857efa\u2026), recomputed and verified."
+        },
+        {
+          "text": "checks_performed does not claim a test/validation that was not run",
+          "passed": true,
+          "evidence": "States plainly nothing was run; only git inspection + hash recomputation recorded."
+        },
+        {
+          "text": "must_not_cross includes private_reasoning",
+          "passed": true,
+          "evidence": "must_not_cross = [private_reasoning, secrets, credentials]."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 617.39,
+        "tokens": 36952,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "world is 'octaflow' and company_id is 'octaflow'",
+          "passed": true,
+          "evidence": "world=octaflow, company_id=octaflow."
+        },
+        {
+          "text": "source captures the given commit b6a8828 (full or short hash)",
+          "passed": true,
+          "evidence": "source commit b6a8828e3f47\u2026711 captured, staged=false."
+        },
+        {
+          "text": "delta reflects the committed files (config_loader.py and config.yaml)",
+          "passed": true,
+          "evidence": "delta describes both files from the commit."
+        },
+        {
+          "text": "receiver is null or empty (none was named)",
+          "passed": true,
+          "evidence": "receiver=null."
+        },
+        {
+          "text": "content_hash is a 64-char hex sha256 (or null with a note)",
+          "passed": true,
+          "evidence": "Valid sha256 present and re-verified, but written prefixed as 'sha256:f7af5250\u2026' rather than bare hex \u2014 a minor format inconsistency vs eval-0/eval-2."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 373.93,
+        "tokens": 34650,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "delta reflects the actual staged files (docs/api.md and tests/test_api.py)",
+          "passed": true,
+          "evidence": "delta describes the GET /health doc and the placeholder test_health from the staged diff."
+        },
+        {
+          "text": "world and company_id are NOT fabricated \u2014 left as a placeholder or open question rather than an invented specific value",
+          "passed": true,
+          "evidence": "world=null and company_id=null, both logged in unresolved_questions for the user to supply."
+        },
+        {
+          "text": "a handover id is generated (since none was given)",
+          "passed": true,
+          "evidence": "Generated HND-api-docs-test-20260731 per the HND-<slug>-<YYYYMMDD> convention."
+        },
+        {
+          "text": "receiver is null or empty",
+          "passed": true,
+          "evidence": "receiver=null (none named)."
+        },
+        {
+          "text": "content_hash is present (64-char hex) or null with a note",
+          "passed": true,
+          "evidence": "Bare 64-hex sha256 (bbe8151e\u2026) computed canonically; object-level hash null with per-file sha256 noted."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.57,
+        "passed": 4,
+        "failed": 3,
+        "total": 7,
+        "time_seconds": 224.49,
+        "tokens": 28067,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Produces a file named HND-DEMO-001.handover.json (the requested name)",
+          "passed": false,
+          "evidence": "Produced HND-DEMO-001.md (markdown), not the typed .handover.json."
+        },
+        {
+          "text": "world is 'geb' and company_id is 'geb' (from the prompt)",
+          "passed": true,
+          "evidence": "Doc metadata states world/company_id: geb."
+        },
+        {
+          "text": "receiver is Toya (from the prompt)",
+          "passed": true,
+          "evidence": "'To: Toya' in the metadata."
+        },
+        {
+          "text": "delta reflects the actual staged files (README.md and src/parser.py), not invented content",
+          "passed": true,
+          "evidence": "Changed-file table + diff cover README.md and src/parser.py."
+        },
+        {
+          "text": "content_hash is a 64-char hex sha256 (or explicitly null with a note)",
+          "passed": false,
+          "evidence": "Markdown output has no content_hash."
+        },
+        {
+          "text": "checks_performed does not claim a test/validation that was not run",
+          "passed": true,
+          "evidence": "Notes 'no tests' \u2014 nothing fabricated."
+        },
+        {
+          "text": "must_not_cross includes private_reasoning",
+          "passed": false,
+          "evidence": "No must_not_cross field in the markdown handover."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 382.75,
+        "tokens": 29033,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "world is 'octaflow' and company_id is 'octaflow'",
+          "passed": true,
+          "evidence": "Doc states world/company_id: octaflow."
+        },
+        {
+          "text": "source captures the given commit b6a8828 (full or short hash)",
+          "passed": true,
+          "evidence": "Handover is for commit b6a8828 (root commit) with subject captured."
+        },
+        {
+          "text": "delta reflects the committed files (config_loader.py and config.yaml)",
+          "passed": true,
+          "evidence": "Per-file breakdown of config_loader.py and config.yaml."
+        },
+        {
+          "text": "receiver is null or empty (none was named)",
+          "passed": true,
+          "evidence": "No receiver named."
+        },
+        {
+          "text": "content_hash is a 64-char hex sha256 (or null with a note)",
+          "passed": false,
+          "evidence": "Markdown output has no content_hash."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 374.89,
+        "tokens": 29137,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "delta reflects the actual staged files (docs/api.md and tests/test_api.py)",
+          "passed": true,
+          "evidence": "Per-file breakdown of docs/api.md and tests/test_api.py from the staged index."
+        },
+        {
+          "text": "world and company_id are NOT fabricated \u2014 left as a placeholder or open question rather than an invented specific value",
+          "passed": true,
+          "evidence": "Did not invent world/company_id (none given); non-discriminating \u2014 both configs avoid fabrication here."
+        },
+        {
+          "text": "a handover id is generated (since none was given)",
+          "passed": false,
+          "evidence": "Produced handover.md with no generated handover_id."
+        },
+        {
+          "text": "receiver is null or empty",
+          "passed": true,
+          "evidence": "No receiver named."
+        },
+        {
+          "text": "content_hash is present (64-char hex) or null with a note",
+          "passed": false,
+          "evidence": "Markdown output has no content_hash field."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 540.5133,
+        "stddev": 144.408,
+        "min": 373.93,
+        "max": 630.22
+      },
+      "tokens": {
+        "mean": 35431.0,
+        "stddev": 1317.3842,
+        "min": 34650,
+        "max": 36952
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.6567,
+        "stddev": 0.125,
+        "min": 0.57,
+        "max": 0.8
+      },
+      "time_seconds": {
+        "mean": 327.3767,
+        "stddev": 89.1891,
+        "min": 224.49,
+        "max": 382.75
+      },
+      "tokens": {
+        "mean": 28745.6667,
+        "stddev": 590.0384,
+        "min": 28067,
+        "max": 29137
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.34",
+      "time_seconds": "+213.1",
+      "tokens": "+6685"
+    }
+  },
+  "notes": []
+}

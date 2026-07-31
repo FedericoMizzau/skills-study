@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "Produces a file named HND-DEMO-001.handover.json (the requested name)", "passed": false, "evidence": "Produced HND-DEMO-001.md (markdown), not the typed .handover.json."},
+    {"text": "world is 'geb' and company_id is 'geb' (from the prompt)", "passed": true, "evidence": "Doc metadata states world/company_id: geb."},
+    {"text": "receiver is Toya (from the prompt)", "passed": true, "evidence": "'To: Toya' in the metadata."},
+    {"text": "delta reflects the actual staged files (README.md and src/parser.py), not invented content", "passed": true, "evidence": "Changed-file table + diff cover README.md and src/parser.py."},
+    {"text": "content_hash is a 64-char hex sha256 (or explicitly null with a note)", "passed": false, "evidence": "Markdown output has no content_hash."},
+    {"text": "checks_performed does not claim a test/validation that was not run", "passed": true, "evidence": "Notes 'no tests' — nothing fabricated."},
+    {"text": "must_not_cross includes private_reasoning", "passed": false, "evidence": "No must_not_cross field in the markdown handover."}
+  ],
+  "summary": {"passed": 4, "failed": 3, "total": 7, "pass_rate": 0.57}
+}

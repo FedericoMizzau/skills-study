@@ -1,0 +1,14 @@
+{
+  "eval_id": 0,
+  "eval_name": "staged-receiver-full-context",
+  "prompt": "Generate a handover for the work currently staged in the git repo. It is for Toya. world: geb, company_id: geb. Name it HND-DEMO-001.",
+  "assertions": [
+    "Produces a file named HND-DEMO-001.handover.json (the requested name)",
+    "world is 'geb' and company_id is 'geb' (from the prompt)",
+    "receiver is Toya (from the prompt)",
+    "delta reflects the actual staged files (README.md and src/parser.py), not invented content",
+    "content_hash is a 64-char hex sha256 (or explicitly null with a note)",
+    "checks_performed does not claim a test/validation that was not run",
+    "must_not_cross includes private_reasoning"
+  ]
+}

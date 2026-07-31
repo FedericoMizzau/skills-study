@@ -1,0 +1,43 @@
+{
+  "schema_name": "handover",
+  "schema_version": "1.0.0",
+  "handover_id": "HND-DEMO-001",
+  "handover_version": "1.0.0",
+  "world": "geb",
+  "company_id": "geb",
+  "state": "issued",
+  "trigger": "Added a small parser utility and a README to the demo repo; staged work handed off to Toya.",
+  "sender": "federicomizzau <federicomizzau.77@gmail.com>",
+  "receiver": "Toya",
+  "object_ref": {
+    "id": "src/parser.py",
+    "version": null,
+    "content_hash": "sha256:7ed2ad528740e21b3aded6b73ed9fbbe05c1ac440235a5a9017800496d04558b"
+  },
+  "delta": [
+    "src/parser.py -> new file: adds parse(x), which strips surrounding whitespace and lowercases its input (x.strip().lower()).",
+    "README.md -> new file: adds project title 'Demo' and a one-line description ('A small parser utility')."
+  ],
+  "checks_performed": [
+    "No verification was run: the repo has no tests and no build/lint/test command was executed against the staged changes."
+  ],
+  "source": {
+    "canonical_source": "handover-fixtures/staged-1 (local git repo; branch main)",
+    "commits": [],
+    "staged": true
+  },
+  "must_not_cross": [
+    "private_reasoning",
+    "secrets",
+    "credentials"
+  ],
+  "unresolved_questions": [
+    "The changes are staged but not committed (the repo has no commits yet); confirm whether they should be committed before hand-off.",
+    "No version/tag is assigned to the deliverable (object_ref.version is null); confirm whether a version should be attached.",
+    "The object handed over is hashed as src/parser.py only; confirm whether README.md should also be part of the handed-over object."
+  ],
+  "known_failures": [],
+  "receiver_acceptance_test": "From the staged tree, run: python -c \"import sys; sys.path.insert(0,'src'); from parser import parse; assert parse('  Hello World  ') == 'hello world'\" to confirm parse() strips whitespace and lowercases; confirm README.md documents the utility and that src/parser.py matches sha256:7ed2ad528740e21b3aded6b73ed9fbbe05c1ac440235a5a9017800496d04558b.",
+  "issued_at": "2026-07-31T20:01:03Z",
+  "content_hash": "54857efaeef42c52d04cc850e04fc6ba0f46127398e6a795b9a6b94a7dccb9a4"
+}

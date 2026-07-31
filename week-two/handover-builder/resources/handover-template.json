@@ -1,0 +1,42 @@
+{
+  "schema_name": "handover",
+  "schema_version": "1.0.0",
+  "handover_id": "<HANDOVER-ID: the requested name, or a generated id>",
+  "handover_version": "1.0.0",
+  "world": "<world>",
+  "company_id": "<company_id>",
+  "state": "issued",
+  "trigger": "<one line: what work prompted this handover>",
+  "sender": "<who did the work>",
+  "receiver": "<who it is for; null if none was named>",
+  "object_ref": {
+    "id": "<the deliverable's id or name>",
+    "version": "<version, or null>",
+    "content_hash": "<bare lowercase 64-char hex sha256 of the object (no 'sha256:' prefix), or null with a note>"
+  },
+  "delta": [
+    "<one line per change, grounded in the git evidence: file/area touched -> what it accomplished>"
+  ],
+  "checks_performed": [
+    "<verification actually run and its result; if nothing was run, say so — do not invent one>"
+  ],
+  "source": {
+    "canonical_source": "<path or repo the work lives in>",
+    "commits": ["<commit hash the user gave>"],
+    "staged": false
+  },
+  "must_not_cross": [
+    "private_reasoning",
+    "secrets",
+    "credentials"
+  ],
+  "unresolved_questions": [
+    "<anything the prompt left undecided; empty list if none>"
+  ],
+  "known_failures": [
+    "<known limitations or things that did not pass; empty list if none>"
+  ],
+  "receiver_acceptance_test": "<how the receiver would verify this handover, or null>",
+  "issued_at": "<ISO-8601 timestamp of issuance>",
+  "content_hash": "<bare lowercase 64-char hex sha256 over this whole object with content_hash excluded (no prefix); compute last>"
+}

@@ -1,0 +1,10 @@
+{
+  "expectations": [
+    {"text": "world is 'octaflow' and company_id is 'octaflow'", "passed": true, "evidence": "Doc states world/company_id: octaflow."},
+    {"text": "source captures the given commit b6a8828 (full or short hash)", "passed": true, "evidence": "Handover is for commit b6a8828 (root commit) with subject captured."},
+    {"text": "delta reflects the committed files (config_loader.py and config.yaml)", "passed": true, "evidence": "Per-file breakdown of config_loader.py and config.yaml."},
+    {"text": "receiver is null or empty (none was named)", "passed": true, "evidence": "No receiver named."},
+    {"text": "content_hash is a 64-char hex sha256 (or null with a note)", "passed": false, "evidence": "Markdown output has no content_hash."}
+  ],
+  "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}
+}

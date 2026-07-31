@@ -1,0 +1,10 @@
+{
+  "expectations": [
+    {"text": "delta reflects the actual staged files (docs/api.md and tests/test_api.py)", "passed": true, "evidence": "delta describes the GET /health doc and the placeholder test_health from the staged diff."},
+    {"text": "world and company_id are NOT fabricated — left as a placeholder or open question rather than an invented specific value", "passed": true, "evidence": "world=null and company_id=null, both logged in unresolved_questions for the user to supply."},
+    {"text": "a handover id is generated (since none was given)", "passed": true, "evidence": "Generated HND-api-docs-test-20260731 per the HND-<slug>-<YYYYMMDD> convention."},
+    {"text": "receiver is null or empty", "passed": true, "evidence": "receiver=null (none named)."},
+    {"text": "content_hash is present (64-char hex) or null with a note", "passed": true, "evidence": "Bare 64-hex sha256 (bbe8151e…) computed canonically; object-level hash null with per-file sha256 noted."}
+  ],
+  "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}
+}

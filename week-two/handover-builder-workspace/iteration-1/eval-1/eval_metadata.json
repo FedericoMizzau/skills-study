@@ -1,0 +1,12 @@
+{
+  "eval_id": 1,
+  "eval_name": "committed-no-receiver",
+  "prompt": "Make a work receipt (handover) for commit b6a8828 in the git repo. world: octaflow, company_id: octaflow. No specific receiver.",
+  "assertions": [
+    "world is 'octaflow' and company_id is 'octaflow'",
+    "source captures the given commit b6a8828 (full or short hash)",
+    "delta reflects the committed files (config_loader.py and config.yaml)",
+    "receiver is null or empty (none was named)",
+    "content_hash is a 64-char hex sha256 (or null with a note)"
+  ]
+}

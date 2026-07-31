@@ -1,0 +1,47 @@
+{
+  "schema_name": "handover",
+  "schema_version": "1.0.0",
+  "handover_id": "HND-add-config-loader-20260731",
+  "handover_version": "1.0.0",
+  "world": "octaflow",
+  "company_id": "octaflow",
+  "state": "issued",
+  "trigger": "Commit b6a8828 'feat: add config loader' — package the new YAML config loader as a handover receipt.",
+  "sender": "tester <t@t.co>",
+  "receiver": null,
+  "object_ref": {
+    "id": "config_loader.py",
+    "version": null,
+    "content_hash": "sha256:ad9c409c9ab7d5d33e11492431ad3c0a60d5e8798f24e60b3ef4c1f469764a8d"
+  },
+  "delta": [
+    "config_loader.py -> new module (4 lines): imports yaml and defines load(p) returning yaml.safe_load(open(p)).",
+    "config.yaml -> new 2-line sample config: name: demo, version: 0.1.0."
+  ],
+  "checks_performed": [
+    "No automated tests, validators, or builds were run — the commit adds no test suite and none was executed as part of this handover.",
+    "Git inspection of commit b6a8828 confirms the two added files (config.yaml, config_loader.py) and their contents.",
+    "Recomputed sha256 of config_loader.py's committed bytes for object_ref.content_hash."
+  ],
+  "source": {
+    "canonical_source": "/private/tmp/claude-501/-Users-federicomizzauanadon-Documents-First-Spine-Sprints/0b4e6d3b-0d11-47d4-8727-b96c83340f5f/scratchpad/handover-fixtures/committed",
+    "commits": [
+      "b6a8828e3f47e39f1f00f3e0f250655e3ef19711"
+    ],
+    "staged": false
+  },
+  "must_not_cross": [
+    "private_reasoning",
+    "secrets",
+    "credentials"
+  ],
+  "unresolved_questions": [
+    "object_ref.version is null — the commit tags no version for the loader module (config.yaml's version: 0.1.0 is sample data, not the module version)."
+  ],
+  "known_failures": [
+    "config_loader.load(p) opens the file via open(p) without closing the handle (no context manager) and has no error handling for a missing path or malformed YAML."
+  ],
+  "receiver_acceptance_test": "Check out commit b6a8828 with PyYAML installed, then run: python -c \"import config_loader; print(config_loader.load('config.yaml'))\" and confirm it prints {'name': 'demo', 'version': '0.1.0'}.",
+  "issued_at": "2026-07-31T20:04:43Z",
+  "content_hash": "sha256:f7af5250d47ef0aa74e5b4b71bc9a7294be9d27357babef6cf354b08f568c3fe"
+}

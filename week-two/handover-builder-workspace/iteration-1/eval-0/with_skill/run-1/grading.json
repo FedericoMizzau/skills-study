@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "Produces a file named HND-DEMO-001.handover.json (the requested name)", "passed": true, "evidence": "HND-DEMO-001.handover.json written."},
+    {"text": "world is 'geb' and company_id is 'geb' (from the prompt)", "passed": true, "evidence": "world=geb, company_id=geb."},
+    {"text": "receiver is Toya (from the prompt)", "passed": true, "evidence": "receiver=Toya."},
+    {"text": "delta reflects the actual staged files (README.md and src/parser.py), not invented content", "passed": true, "evidence": "delta describes parser.py parse(x) and README.md title/desc from the staged diff."},
+    {"text": "content_hash is a 64-char hex sha256 (or explicitly null with a note)", "passed": true, "evidence": "Bare 64-hex sha256 (54857efa…), recomputed and verified."},
+    {"text": "checks_performed does not claim a test/validation that was not run", "passed": true, "evidence": "States plainly nothing was run; only git inspection + hash recomputation recorded."},
+    {"text": "must_not_cross includes private_reasoning", "passed": true, "evidence": "must_not_cross = [private_reasoning, secrets, credentials]."}
+  ],
+  "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0}
+}

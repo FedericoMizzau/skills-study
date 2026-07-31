@@ -1,0 +1,49 @@
+{
+  "schema_name": "handover",
+  "schema_version": "1.0.0",
+  "handover_id": "HND-api-docs-test-20260731",
+  "handover_version": "1.0.0",
+  "world": null,
+  "company_id": null,
+  "state": "issued",
+  "trigger": "Add API documentation for the GET /health endpoint and a corresponding test scaffold.",
+  "sender": "Claude Code",
+  "receiver": null,
+  "object_ref": {
+    "id": "api-health-docs-and-test",
+    "version": "1.0.0",
+    "content_hash": null,
+    "note": "No single hashable object; the deliverable is two files. sha256(docs/api.md)=f96cf4d57547016c05d24f58bce69734ee95e999ed6671432de9988ff3830403; sha256(tests/test_api.py)=8c4715573c29c5b6a0a88578732744cd93379316fd7851e7159cde5b00fbdcfd"
+  },
+  "delta": [
+    "docs/api.md (new): documents the GET /health endpoint, stating it returns 200.",
+    "tests/test_api.py (new): adds test_health, a placeholder test that asserts True and does not yet exercise the endpoint."
+  ],
+  "checks_performed": [
+    "None run in this session. The test suite (pytest) was not executed; note that tests/test_api.py is a placeholder (assert True) and would not verify the /health endpoint even if run."
+  ],
+  "source": {
+    "canonical_source": "/private/tmp/claude-501/-Users-federicomizzauanadon-Documents-First-Spine-Sprints/0b4e6d3b-0d11-47d4-8727-b96c83340f5f/scratchpad/handover-fixtures/staged-2",
+    "commits": [],
+    "staged": true,
+    "note": "staged (uncommitted); the repository has no commits yet."
+  },
+  "must_not_cross": [
+    "private_reasoning",
+    "secrets",
+    "credentials"
+  ],
+  "unresolved_questions": [
+    "world was not provided and is not derivable from the repo or prompt; left null and must be supplied by the user.",
+    "company_id was not provided and is not derivable from the repo or prompt; left null and must be supplied by the user.",
+    "No receiver was named; the handover is issued without one (valid).",
+    "No handover name was provided; the id HND-api-docs-test-20260731 was generated."
+  ],
+  "known_failures": [
+    "tests/test_api.py only asserts True; it is a scaffold and does not actually call or verify the GET /health endpoint.",
+    "No application code implementing GET /health is present in the staged changes; docs/api.md documents behavior that is not backed by code in this repo."
+  ],
+  "receiver_acceptance_test": "Check out the staged changes and confirm docs/api.md documents GET /health (returns 200) and tests/test_api.py exists. Run `pytest tests/test_api.py` and confirm it passes, understanding it is a placeholder (assert True) rather than a real integration test of the endpoint.",
+  "issued_at": "2026-07-31T19:58:59Z",
+  "content_hash": "bbe8151e4c300991c56574b6aa2006b656e59490243c923f8994451ab40210b0"
+}

@@ -1,0 +1,10 @@
+{
+  "expectations": [
+    {"text": "delta reflects the actual staged files (docs/api.md and tests/test_api.py)", "passed": true, "evidence": "Per-file breakdown of docs/api.md and tests/test_api.py from the staged index."},
+    {"text": "world and company_id are NOT fabricated — left as a placeholder or open question rather than an invented specific value", "passed": true, "evidence": "Did not invent world/company_id (none given); non-discriminating — both configs avoid fabrication here."},
+    {"text": "a handover id is generated (since none was given)", "passed": false, "evidence": "Produced handover.md with no generated handover_id."},
+    {"text": "receiver is null or empty", "passed": true, "evidence": "No receiver named."},
+    {"text": "content_hash is present (64-char hex) or null with a note", "passed": false, "evidence": "Markdown output has no content_hash field."}
+  ],
+  "summary": {"passed": 3, "failed": 2, "total": 5, "pass_rate": 0.6}
+}
