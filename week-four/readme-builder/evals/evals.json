@@ -1,0 +1,41 @@
+{
+  "skill_name": "readme-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Generate a README for my repository based on what's in it.",
+      "expected_output": "Confirms the working directory is a Git repo, explores the repo in tiers (git ls-files, then manifests/entry points), fills the template, and writes README.md to the repo root, then reports which sections were included/omitted and the evidence used.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Can you review my README and suggest changes for my repository README?",
+      "expected_output": "Enters review mode: reads the existing README, cross-checks it against the actual repo (commands, deps, license), reports a suggestions list with an overall verdict, and makes NO edits until the user approves.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Create a README based on my repository content and put it in docs/README.md.",
+      "expected_output": "Uses the user-specified in-repo location (docs/README.md) instead of the root default, verifies the path is inside the repo, explores efficiently, and writes the generated README there.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I'm in ~/Documents/notes which isn't a git repo. Generate a README for it.",
+      "expected_output": "Precondition check fails (git rev-parse --is-inside-work-tree is not true); the skill stops and tells the user this isn't a Git repository, without creating a repo or writing a file.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Initialize a new github repository for this project.",
+      "expected_output": "Should NOT trigger readme-builder — initializing a repository is a broader task outside this skill's scope.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Delete my README, I don't want it in the repo anymore.",
+      "expected_output": "Should NOT trigger readme-builder — this skill generates/reviews READMEs, it does not remove them.",
+      "files": []
+    }
+  ]
+}

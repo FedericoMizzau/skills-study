@@ -1,0 +1,76 @@
+{
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "query": "Can you generate a README for this repository? It's a small Python CLI I just finished and there's literally nothing documenting it yet.",
+      "should_trigger": true,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Look through my repo and create a README based on what's actually in the code \u2014 I don't want to write it by hand from scratch.",
+      "should_trigger": true,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I've already got a README.md in here but it's gone stale since we refactored. Can you review it and tell me what's out of date?",
+      "should_trigger": true,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Suggest changes for my repository's README, especially the install section \u2014 we switched from pip to Poetry a while back and I don't think the commands match anymore.",
+      "should_trigger": true,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "there's no readme in this project and my teammates keep asking me how to run the thing. can you just write one from the code?",
+      "should_trigger": true,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Initialize a new GitHub repository for this project, make the first commit, and push it up to my account.",
+      "should_trigger": false,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Delete my README, I don't want it in the repo anymore \u2014 just remove the file.",
+      "should_trigger": false,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Write a CONTRIBUTING.md for this repo that explains our branch naming and PR review process.",
+      "should_trigger": false,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Generate API reference docs from the docstrings in my Python package.",
+      "should_trigger": false,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Read my README and give me a two-sentence summary of what this project does for a slide.",
+      "should_trigger": false,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}
