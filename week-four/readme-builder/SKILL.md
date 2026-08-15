@@ -1,5 +1,6 @@
 ---
 name: readme-builder
+version: 1.1.0
 description: >-
   Generate, review, or edit a repository's README.md by analyzing the actual repository content and
   filling a best-practice template. Use this whenever the user wants a README written from their
@@ -60,17 +61,31 @@ and confirm.
 The goal is maximum understanding for minimum reading. Don't read every file — read the *signal*
 files and sample the rest. Work in tiers, cheapest first:
 
-**Tier 1 — the map (no file contents).** Enumerate tracked files only, which for free skips
-`node_modules`, build output, and anything git-ignored:
+**Tier 1 — the map (no file contents).** List the repository's files — both committed and
+new-but-uncommitted — while still honoring `.gitignore`:
 
 ```bash
-git ls-files
+git ls-files --cached --others --exclude-standard
 ```
 
-Also capture the shape: top-level entries (`git ls-files | awk -F/ '{print $1}' | sort -u`), rough
-size (`git ls-files | wc -l`), and the dominant file extensions (`git ls-files | sed 's/.*\.//' |
-sort | uniq -c | sort -rn | head`). From this alone you infer the primary language(s) and the
-project's layout.
+The flags matter. `--cached` covers tracked files, `--others` adds untracked ones, and
+`--exclude-standard` keeps `.gitignore` / `.git/info/exclude` respected (so you still skip
+`node_modules`, build output, and secrets). Plain `git ls-files` shows *only committed* files, so a
+repo that was just `git init`ed, or one with new files not yet `git add`ed, would come back empty or
+half-empty — and you'd build the README for a repo that isn't the one the user actually has. Always
+use the full flags.
+
+Reuse that same listing to capture the shape — from this alone you infer the primary language(s) and
+the project's layout:
+
+```bash
+# top-level entries → layout
+git ls-files --cached --others --exclude-standard | awk -F/ '{print $1}' | sort -u
+# rough size
+git ls-files --cached --others --exclude-standard | wc -l
+# dominant extensions → language(s)
+git ls-files --cached --others --exclude-standard | sed 's/.*\.//' | sort | uniq -c | sort -rn | head
+```
 
 **Tier 2 — the high-signal files (read in full).** These carry the most meaning per byte. Read the
 ones that exist:
@@ -134,6 +149,65 @@ the current repo, not just the prose. Compare the two and check:
 4. **Drift** — features or scripts in the code that the README omits, or README claims with no basis
    in the repo.
 
-Then **report a suggestions list**: one line per issue with the section, what's wrong, and the fix,
-plus an overall verdict (looks good / N changes suggested). By default **make no changes** — end by
-asking whether to apply them. Only edit the README after the user says yes.
+By default **make no changes** — this report *is* the deliverable. End by asking whether to apply the
+fixes, and only edit the README after the user says yes.
+
+### Review output format
+
+Report your findings using **exactly** this structure. A fixed shape (rather than free prose) is what
+keeps the output stable across runs — the same repo should yield the same report, not a differently
+organized one each time.
+
+```markdown
+# Review results
+
+## Metadata
+
+- **Executed at:** mm/dd/yyyy-hh:mm:ss
+- **Repository:** <repo name — the basename of `git rev-parse --show-toplevel`>
+- **User:** <who ran it; if not given, fall back to `git config user.name`, then the OS user>
+- **Skill version:** <the `version` field from this SKILL.md's frontmatter>
+
+## Summary
+
+<3 lines or fewer synthesizing the overall state of the README and the headline finding.>
+
+## Detailed observations
+
+| Observation | Description | Recommended fix |
+| --- | --- | --- |
+| <short title> | <what's wrong and where> | <the concrete change to make> |
+```
+
+Fill the metadata from real values: the timestamp is the actual run time (get it with `date
+"+%m/%d/%Y-%H:%M:%S"`), and the user comes from the prompt, else `git config user.name`, else the
+device user (`whoami`) — don't invent a name. One table row per observation, ordered most to least
+important (accuracy problems above cosmetic ones). If the README is in good shape, say so in the
+Summary and leave the table with a single row noting nothing significant was found, rather than
+padding it with trivia.
+
+**Worked example** (abbreviated — a real report has one row per finding):
+
+```markdown
+# Review results
+
+## Metadata
+
+- **Executed at:** 08/14/2026-15:42:07
+- **Repository:** astro-website-example
+- **User:** federicomizzau
+- **Skill version:** 1.1.0
+
+## Summary
+
+The README is still the stock "Astro Starter Kit: Minimal" boilerplate — the commands are accurate,
+but the title and structure don't describe this actual site. 3 changes suggested.
+
+## Detailed observations
+
+| Observation | Description | Recommended fix |
+| --- | --- | --- |
+| Generic boilerplate title | Title is "Astro Starter Kit: Minimal" with no description of what this site is | Replace with the project name and a one-line purpose drawn from the pages/components |
+| Stale project structure | The tree omits `src/pages/join.astro` and `src/components/Navbar.astro` that exist in the repo | Update the tree to reflect the real `src/` layout |
+| Leftover starter note | The "Delete this file. Have fun!" line signals the README was never customized | Remove it |
+```
